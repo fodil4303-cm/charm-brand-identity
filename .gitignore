@@ -1,0 +1,13 @@
+# Ignore raw high-resolution images
+*.png
+*.jpeg
+*.jpg
+*.jfif
+
+# Allow the web folder (optimized images)
+!/web/
+
+# Ignore scratch scripts and temp files
+*.py
+*.txt
+.gitignore

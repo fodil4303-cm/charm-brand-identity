@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشارم — دليل الهوية البصرية والcharte graphique</title>
+    <meta name="description" content="الدليل الرسمي للهوية البصرية والcharte graphique لعلامة العطور الفاخرة تشارم (CHARM). تم تصميمه وفقاً لأرقى معايير التنسيق الشبكي الفني.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@200;300;400;500;700;800;900&family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --color-gold-100: #FFF5D1;
+            --color-gold-200: #F3E5AB;
+            --color-gold-500: #D4AF37; /* Imperial Gold */
+            --color-gold-600: #B38F2D;
+            --color-gold-800: #8E6F27;
+            --color-gold-900: #5C481A;
+            --color-black-100: #1D1D21;
+            --color-black-500: #121215;
+            --color-black-900: #08080A; /* Obsidian */
+            --color-cream-100: #FAF6EE;  /* Cashmere */
+            --color-cream-500: #F3ECE0;
+            --color-cream-900: #DFD5C6;
+            
+            --font-display: 'Amiri', serif;
+            --font-english: 'Cinzel', serif;
+            --font-body: 'Tajawal', sans-serif;
+            --font-mono: 'Space Grotesk', monospace;
+            
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-black-900);
+            color: var(--color-cream-100);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+            letter-spacing: 0.01em;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-black-900);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold-800);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold-500);
+        }
+
+        /* SELECTION COLOR */
+        ::selection {
+            background-color: var(--color-gold-500);
+            color: var(--color-black-900);
+        }
+
+        /* TYPOGRAPHY UTILITIES */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            font-weight: 300;
+            color: rgba(250, 246, 238, 0.7);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, var(--color-gold-100) 0%, var(--color-gold-500) 50%, var(--color-gold-800) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* LAYOUT COMPONENTS */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ASIDE SIDEBAR (RTL: FIXED ON THE RIGHT) */
+        aside {
+            width: 320px;
+            background: rgba(18, 18, 21, 0.85);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .aside-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 30px;
+        }
+
+        .aside-logo-img {
+            max-width: 150px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+            transition: var(--transition-bounce);
+        }
+
+        .aside-logo-img:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .aside-title {
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 5px;
+        }
+
+        .aside-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-gold-500);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        nav {
+            margin: 30px 0;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        nav::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: rgba(250, 246, 238, 0.5);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+            padding: 8px 12px;
+            border-right: 2px solid transparent;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: var(--color-gold-200);
+            padding-right: 18px;
+            border-right: 2px solid var(--color-gold-500);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .nav-item-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-gold-500);
+            opacity: 0.6;
+        }
+
+        .aside-footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: rgba(250, 246, 238, 0.3);
+            text-align: center;
+        }
+
+        /* MAIN CONTENT AREA (RTL: MARGIN ON THE RIGHT) */
+        main {
+            margin-right: 320px;
+            flex-grow: 1;
+            width: calc(100% - 320px);
+            position: relative;
+        }
+
+        /* SECTION TEMPLATE */
+        section {
+            padding: 120px 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+            position: relative;
+        }
+
+        /* ALTERNATING SECTION BACKGROUNDS FOR RHYTHM */
+        section:nth-child(even) {
+            background-color: var(--color-black-500);
+        }
+
+        section:nth-child(odd) {
+            background-color: var(--color-black-900);
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-num {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--color-gold-500);
+            letter-spacing: 0.2em;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--color-gold-500);
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        /* SECTION 00: HERO COVER */
+        #hero {
+            background: linear-gradient(rgba(8, 8, 10, 0.8), rgba(8, 8, 10, 0.95)), url('./web/perfume_packaging.jpg') no-repeat center center;
+            background-size: cover;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        .hero-badge {
+            font-family: var(--font-mono);
+            color: var(--color-gold-500);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 8px 24px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.05);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-logo-large {
+            max-width: 420px;
+            margin: 30px auto;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-tagline {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--color-cream-500);
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        .hero-scroll-btn {
+            margin-top: 60px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(250, 246, 238, 0.4);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            gap: 10px;
+        }
+
+        .hero-scroll-btn:hover {
+            color: var(--color-gold-500);
+        }
+
+        .hero-scroll-icon {
+            width: 24px;
+            height: 40px;
+            border: 1px solid rgba(250, 246, 238, 0.4);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .hero-scroll-btn:hover .hero-scroll-icon {
+            border-color: var(--color-gold-500);
+        }
+
+        .hero-scroll-icon::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background-color: rgba(250, 246, 238, 0.4);
+            border-radius: 2px;
+            animation: scroll-dot 1.5s infinite;
+        }
+
+        .hero-scroll-btn:hover .hero-scroll-icon::after {
+            background-color: var(--color-gold-500);
+        }
+
+        @keyframes scroll-dot {
+            0% { top: 8px; opacity: 1; }
+            100% { top: 22px; opacity: 0; }
+        }
+
+        /* SECTION 01: BRAND DNA */
+        .dna-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .dna-card {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            padding: 40px;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .dna-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .dna-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--color-gold-200);
+        }
+
+        .dna-adjectives {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .adj-badge {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--color-gold-200);
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .dna-img-container {
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .dna-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.2s ease;
+        }
+
+        .dna-img-container:hover .dna-img {
+            transform: scale(1.04);
+        }
+
+        /* SECTION 02: LOGO SYSTEM */
+        .logo-system-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .logo-panel {
+            background: var(--color-black-900);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .logo-panel-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: rgba(250, 246, 238, 0.4);
+        }
+
+        .logo-render {
+            max-width: 280px;
+            filter: drop-shadow(0 4px 15px rgba(0,0,0,0.3));
+        }
+
+        .logo-spec-card {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            padding: 40px;
+            height: 100%;
+        }
+
+        .logo-spec-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--color-gold-200);
+        }
+
+        .spec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(250, 246, 238, 0.05);
+            padding-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .spec-name {
+            font-weight: 300;
+            color: rgba(250, 246, 238, 0.5);
+        }
+
+        .spec-val {
+            font-family: var(--font-mono);
+            color: var(--color-cream-100);
+            direction: ltr;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .rule-card {
+            padding: 30px;
+            border-radius: 6px;
+        }
+
+        .rule-card.do {
+            background: rgba(40, 167, 69, 0.03);
+            border: 1px solid rgba(40, 167, 69, 0.15);
+        }
+
+        .rule-card.dont {
+            background: rgba(220, 53, 69, 0.03);
+            border: 1px solid rgba(220, 53, 69, 0.15);
+        }
+
+        .rule-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rule-card.do h4 { color: #28a745; }
+        .rule-card.dont h4 { color: #dc3545; }
+
+        .rule-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(250, 246, 238, 0.7);
+        }
+
+        .rule-card ul li::before {
+            content: "•";
+            color: inherit;
+            display: inline-block;
+            width: 1em;
+            margin-right: -1em;
+            margin-left: 0.5em;
+        }
+
+        /* SECTION 03: COLOR SYSTEM */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .color-swatch-card {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .color-swatch-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .color-swatch-preview {
+            height: 200px;
+            width: 100%;
+            position: relative;
+        }
+
+        .color-swatch-info {
+            padding: 30px;
+        }
+
+        .color-swatch-title {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--color-cream-100);
+        }
+
+        .color-swatch-desc {
+            font-size: 0.85rem;
+            color: rgba(250, 246, 238, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .color-code-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(250, 246, 238, 0.03);
+            padding-bottom: 4px;
+        }
+
+        .color-code-name {
+            color: rgba(250, 246, 238, 0.4);
+            font-weight: 300;
+        }
+
+        .color-code-val {
+            font-family: var(--font-mono);
+            font-weight: 500;
+            direction: ltr;
+        }
+
+        /* SECTION 04: TYPOGRAPHY */
+        .typo-specimen-box {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            padding: 60px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .typo-specimen-box::after {
+            content: 'ع';
+            position: absolute;
+            left: -20px;
+            bottom: -50px;
+            font-size: 20rem;
+            font-family: var(--font-display);
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.02);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .typo-sample-large {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .typo-info-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            border-top: 1px solid rgba(250, 246, 238, 0.05);
+            padding-top: 30px;
+            margin-top: 30px;
+        }
+
+        .typo-meta h4 {
+            font-size: 1.4rem;
+            color: var(--color-gold-500);
+            margin-bottom: 10px;
+        }
+
+        .typo-meta p {
+            font-size: 0.9rem;
+        }
+
+        .typo-alphabet {
+            font-size: 1.4rem;
+            letter-spacing: 0.05em;
+            color: var(--color-cream-500);
+            line-height: 2;
+            font-weight: 400;
+            font-family: var(--font-display);
+        }
+
+        /* BRAND SYSTEM GALLERY IMAGES */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .showcase-card {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .showcase-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* Square ratio */
+            overflow: hidden;
+            background: #000;
+        }
+
+        .showcase-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .showcase-card:hover .showcase-img {
+            transform: scale(1.05);
+        }
+
+        .showcase-card-wide {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 992px) {
+            .showcase-card-wide {
+                grid-column: span 1;
+            }
+        }
+
+        .showcase-card-wide .showcase-img-wrapper {
+            padding-top: 50%; /* 2:1 ratio for wide view */
+        }
+
+        .showcase-info {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 1px solid rgba(250, 246, 238, 0.03);
+        }
+
+        .showcase-category {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--color-gold-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .showcase-name {
+            font-size: 1.4rem;
+            color: var(--color-cream-100);
+            margin-bottom: 10px;
+        }
+
+        .showcase-desc {
+            font-size: 0.95rem;
+            color: rgba(250, 246, 238, 0.6);
+            font-weight: 300;
+        }
+
+        /* SECTION 11: SOCIAL MEDIA CSS MOCKUPS */
+        .social-templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .social-mockup-card {
+            background: var(--color-black-100);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-mockup-container {
+            width: 100%;
+            background: #000;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .social-mockup-square {
+            aspect-ratio: 1/1;
+        }
+
+        .social-mockup-story {
+            aspect-ratio: 9/16;
+            max-width: 240px;
+        }
+
+        .social-mockup-banner {
+            aspect-ratio: 16/9;
+        }
+
+        .social-mockup-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6) contrast(1.1);
+            transition: var(--transition-smooth);
+        }
+
+        .social-mockup-container:hover .social-mockup-bg {
+            transform: scale(1.03);
+            filter: brightness(0.7) contrast(1.1);
+        }
+
+        .social-mockup-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            z-index: 2;
+        }
+
+        .social-mockup-logo {
+            max-width: 70px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .social-mockup-text {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.8);
+            line-height: 1.4;
+        }
+
+        .social-mockup-tag {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--color-gold-500);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-weight: 700;
+        }
+
+        .social-mockup-label {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: rgba(250, 246, 238, 0.5);
+            font-weight: 500;
+        }
+
+        /* LIGHTBOX DIALOG */
+        #lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(8, 8, 10, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            padding: 40px;
+        }
+
+        #lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85%;
+            position: relative;
+            transform: scale(0.95);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #lightbox.open .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+        }
+
+        .lightbox-caption {
+            color: var(--color-cream-100);
+            margin-top: 20px;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            left: 0; /* Align to the left in RTL */
+            background: transparent;
+            border: none;
+            color: rgba(250, 246, 238, 0.6);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-close:hover {
+            color: var(--color-gold-500);
+        }
+
+        /* COLOPHON / BACK COVER */
+        #colophon {
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(8, 8, 10, 0.9), rgba(8, 8, 10, 0.95)), url('./web/design_sketch.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .colophon-logo {
+            max-width: 200px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.1));
+        }
+
+        .colophon-credit {
+            font-size: 0.85rem;
+            color: rgba(250, 246, 238, 0.4);
+            font-family: var(--font-mono);
+            letter-spacing: 0.15em;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1200px) {
+            aside {
+                width: 260px;
+                padding: 30px 20px;
+            }
+            main {
+                margin-right: 260px;
+                width: calc(100% - 260px);
+            }
+            section {
+                padding: 100px 50px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            aside {
+                display: none; /* Collapsed on mobile */
+            }
+            main {
+                margin-right: 0;
+                width: 100%;
+            }
+            section {
+                padding: 80px 30px;
+            }
+            .dna-grid, .logo-system-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- STICKY SIDEBAR NAVIGATION (RTL: ON THE RIGHT) -->
+    <aside>
+        <div class="aside-header">
+            <img class="aside-logo-img" src="./web/Asset_1.png" alt="Charm Logo">
+            <h2 class="aside-title gold-text">CHARM</h2>
+            <span class="aside-subtitle">دليل الهوية البصرية</span>
+        </div>
+        
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item active"><a href="#hero"><span class="nav-item-num">00</span> الغلاف الرئيسي</a></li>
+                <li class="nav-item"><a href="#brand-dna"><span class="nav-item-num">01</span> فلسفة العلامة</a></li>
+                <li class="nav-item"><a href="#logo-system"><span class="nav-item-num">02</span> نظام الشعار</a></li>
+                <li class="nav-item"><a href="#color-system"><span class="nav-item-num">03</span> لوحة الألوان</a></li>
+                <li class="nav-item"><a href="#typography"><span class="nav-item-num">04</span> تايبوغرافي الخطوط</a></li>
+                <li class="nav-item"><a href="#perfume-bottle"><span class="nav-item-num">05</span> تصميم المنتج</a></li>
+                <li class="nav-item"><a href="#stationery"><span class="nav-item-num">06</span> المطبوعات الرسمية</a></li>
+                <li class="nav-item"><a href="#materials"><span class="nav-item-num">07</span> المستندات المكتبية</a></li>
+                <li class="nav-item"><a href="#promo"><span class="nav-item-num">08</span> الهدايا الدعائية</a></li>
+                <li class="nav-item"><a href="#facade"><span class="nav-item-num">09</span> المعمار الخارجي</a></li>
+                <li class="nav-item"><a href="#digital"><span class="nav-item-num">10</span> الأصول الرقمية</a></li>
+                <li class="nav-item"><a href="#colophon"><span class="nav-item-num">11</span> دليل الإصدار</a></li>
+            </ul>
+        </nav>
+        
+        <div class="aside-footer">
+            <p>© 2026 عطور تشارم</p>
+            <p>تصميم وتنفيذ: Fodil Design</p>
+        </div>
+    </aside>
+
+    <!-- MAIN VIEWPORT -->
+    <main>
+
+        <!-- [00] COVER HERO -->
+        <section id="hero">
+            <div class="hero-badge">عطور فرنسية فاخرة</div>
+            <img class="hero-logo-large" src="./web/Artboar_2x.jpg" alt="Charm Main Logo">
+            <h1 class="hero-tagline gold-text">عبير الأناقة والجاذبية المطلقة</h1>
+            
+            <button class="hero-scroll-btn" onclick="document.querySelector('#brand-dna').scrollIntoView();">
+                اكتشف الهوية البصرية
+                <div class="hero-scroll-icon"></div>
+            </button>
+        </section>
+
+        <!-- [01] BRAND DNA -->
+        <section id="brand-dna">
+            <div class="section-header">
+                <span class="section-num">01 / BRAND DNA</span>
+                <h2 class="section-title gold-text">روح وفلسفة العلامة</h2>
+                <p class="section-desc">تشارم (CHARM) هي دار عطور فاخرة تجمع بين عراقة صناعة العطور التقليدية والأناقة الهندسية المعاصرة. تعبر عن التميز والجاذبية في أبهى صورها.</p>
+            </div>
+            
+            <div class="dna-grid">
+                <div class="dna-card">
+                    <h3>الرؤية والرسالة</h3>
+                    <p style="margin-bottom: 20px;">
+                        تأسست دار عطور تشارم لتروي قصة من السحر، الغموض والتميز الجمالي والشمي. تم تصميم الشعار بدمج الحرف الأول «C» مع خطوط انسيابية تنحني لتشكل بخاخ عطر كلاسيكي ذهبي يربط الأصالة بالحداثة.
+                    </p>
+                    <p>
+                        التزامنا هو تقديم عطور فريدة بمكونات طبيعية نادرة في زجاجات تعكس الدقة الرياضية والجمال الهندسي المتقن. السر يكمن في دقة النسب وتناسق التفاصيل.
+                    </p>
+                    
+                    <div class="dna-adjectives">
+                        <span class="adj-badge">فاخرة</span>
+                        <span class="adj-badge">متناسقة</span>
+                        <span class="adj-badge">أصيلة</span>
+                        <span class="adj-badge">راقية</span>
+                        <span class="adj-badge">فريدة</span>
+                    </div>
+                </div>
+                
+                <div class="dna-img-container">
+                    <img class="dna-img" src="./web/design_sketch.jpg" alt="Charm Design Sketch">
+                </div>
+            </div>
+        </section>
+
+        <!-- [02] LOGO SYSTEM -->
+        <section id="logo-system">
+            <div class="section-header">
+                <span class="section-num">02 / LOGO SYSTEM</span>
+                <h2 class="section-title gold-text">نظام الشعار وقواعده</h2>
+                <p class="section-desc">يعتبر شعار تشارم الركيزة الأساسية لهويتنا البصرية. لقد تم تصميمه بنسب رياضية دقيقة ويجب الحفاظ على هيكله العام وألوانه دون أي تعديل أو تشويه.</p>
+            </div>
+            
+            <div class="logo-system-grid">
+                <div class="logo-panel">
+                    <span class="logo-panel-label">الشعار الرسمي (ذهبي على خلفية سوداء)</span>
+                    <img class="logo-render" src="./web/Artboar_2x.jpg" alt="Charm Gold Logo">
+                </div>
+                
+                <div class="logo-spec-card">
+                    <h3>التحليل البصري الهندسي</h3>
+                    <p style="margin-bottom: 20px;">
+                        يجمع الشعار بشكل وثيق بين خط الكلمة الفني للأحرف والأقواس الانسيابية الملتفة التي تبدأ من الحرف الأول وتصعد بشكل دائري لتتوج برأس بخاخ العطر الكلاسيكي المطلي بالذهب اللامع.
+                    </p>
+                    
+                    <ul class="spec-list">
+                        <li class="spec-item">
+                            <span class="spec-name">النسبة الذهبية للشعار</span>
+                            <span class="spec-val">1:1.618</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-name">منطقة الحماية والأمان</span>
+                            <span class="spec-val">0.25H (25% من ارتفاع الشعار)</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-name">الحد الأدنى للطباعة الورقية</span>
+                            <span class="spec-val">15 مم × 15 مم</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-name">الحد الأدنى للعرض الرقمي</span>
+                            <span class="spec-val">45 بكسل × 45 بكسل</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="rules-grid">
+                <div class="rule-card do">
+                    <h4>✓ الممارسات المسموح بها</h4>
+                    <ul>
+                        <li>استخدام النسخة الذهبية ذات الملمس المعدني فقط على الخلفيات السوداء والداكنة الموحدة.</li>
+                        <li>استخدام النسخة أحادية اللون (أبيض أو أسود) على الخلفيات الصور المزدحمة.</li>
+                        <li>الحفاظ التام على منطقة الحماية البالغة 0.25H من كل الجهات.</li>
+                    </ul>
+                </div>
+                <div class="rule-card dont">
+                    <h4>✗ الممارسات الممنوعة</h4>
+                    <ul>
+                        <li>يمنع منعاً باتاً مط الشعار، أو ضغطه أو تغيير أبعاده الهندسية ونسبه الأصلية.</li>
+                        <li>يمنع تغيير اتجاه القوس أو زاوية ميلان الحرف المدمج.</li>
+                        <li>يمنع تلوين الشعار بألوان أخرى خارج لوحة الألوان الرسمية المعتمدة (الذهبي، الأسود، الأبيض).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- [03] COLOR SYSTEM -->
+        <section id="color-system">
+            <div class="section-header">
+                <span class="section-num">03 / COLOR SYSTEM</span>
+                <h2 class="section-title gold-text">لوحة الألوان الرسمية</h2>
+                <p class="section-desc">تتميز لوحة ألوان تشارم بالاختيار النخبوي المحدد لتعزيز طابع الفخامة والرقي، حيث تمزج بريق الذهب الإمبراطوري مع غموض اللون الأسود المطلق للرخام الفاخر.</p>
+            </div>
+            
+            <div class="color-grid">
+                <!-- Color 1: Gold -->
+                <div class="color-swatch-card">
+                    <div class="color-swatch-preview" style="background: linear-gradient(135deg, #FFF5D1, #D4AF37, #8E6F27);"></div>
+                    <div class="color-swatch-info">
+                        <h3 class="color-swatch-title gold-text">الذهب الإمبراطوري</h3>
+                        <div class="color-swatch-desc">اللون الأساسي والرمزي للفخامة</div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">HEX</span>
+                            <span class="color-code-val">#D4AF37</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">RGB</span>
+                            <span class="color-code-val">212, 175, 55</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">CMYK</span>
+                            <span class="color-code-val">18%, 28%, 88%, 2%</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">PANTONE</span>
+                            <span class="color-code-val">871 C (Metallic)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Color 2: Black -->
+                <div class="color-swatch-card">
+                    <div class="color-swatch-preview" style="background-color: #08080A; border-bottom: 1px solid rgba(212,175,55,0.15);"></div>
+                    <div class="color-swatch-info">
+                        <h3 class="color-swatch-title">أسود الرخام (Obsidian)</h3>
+                        <div class="color-swatch-desc">اللون المحايد الداكن</div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">HEX</span>
+                            <span class="color-code-val">#08080A</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">RGB</span>
+                            <span class="color-code-val">8, 8, 10</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">CMYK</span>
+                            <span class="color-code-val">80%, 70%, 60%, 95%</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">PANTONE</span>
+                            <span class="color-code-val">Black 6 C</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Color 3: Cream -->
+                <div class="color-swatch-card">
+                    <div class="color-swatch-preview" style="background-color: #FAF6EE;"></div>
+                    <div class="color-swatch-info">
+                        <h3 class="color-swatch-title" style="color: #121215;">أبيض الكشمير</h3>
+                        <div class="color-swatch-desc">اللون المحايد الفاتح للمطبوعات</div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">HEX</span>
+                            <span class="color-code-val">#FAF6EE</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">RGB</span>
+                            <span class="color-code-val">250, 246, 238</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">CMYK</span>
+                            <span class="color-code-val">1%, 2%, 5%, 0%</span>
+                        </div>
+                        <div class="color-code-row">
+                            <span class="color-code-name">PANTONE</span>
+                            <span class="color-code-val">Warm Gray 1 C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [04] TYPOGRAPHY -->
+        <section id="typography">
+            <div class="section-header">
+                <span class="section-num">04 / TYPOGRAPHY</span>
+                <h2 class="section-title gold-text">التايبوغرافي ونوعية الخطوط</h2>
+                <p class="section-desc">تعبر خطوطنا عن التميز والوضوح التام والتناسق البصري الفخم. ندمج رصانة الخطوط العربية الكلاسيكية مع حداثة ونعومة خطوط العرض اللاتينية.</p>
+            </div>
+            
+            <!-- Type 1: Title -->
+            <div class="typo-specimen-box">
+                <div class="typo-sample-large" style="font-family: var(--font-display); font-weight: 700;">خط أميري الكلاسيكي</div>
+                <div class="typo-info-row">
+                    <div class="typo-meta">
+                        <h4>خط العناوين والافتتاحيات</h4>
+                        <p>Amiri Regular / Bold</p>
+                        <p style="margin-top: 10px;">الاستخدام: عناوين الفصول الكبيرة، المكاتبات الرسمية الفاخرة، والواجهات الرئيسية.</p>
+                    </div>
+                    <div class="typo-alphabet">
+                        أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي<br>
+                        الخط العربي يعكس أصالة الفنون الإسلامية والجمال الهندسي الكلاسيكي.<br>
+                        ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Type 2: Body -->
+            <div class="typo-specimen-box">
+                <div class="typo-sample-large" style="font-family: var(--font-body); font-weight: 300; letter-spacing: 0;">خط تاجاوال المعاصر</div>
+                <div class="typo-info-row">
+                    <div class="typo-meta">
+                        <h4>خط نصوص المحتوى والشروحات</h4>
+                        <p>Tajawal Light / Regular / Medium</p>
+                        <p style="margin-top: 10px;">الاستخدام: الفقرات، بطاقات الوصف، الكتيبات التعريفية، والمحتوى الرقمي.</p>
+                    </div>
+                    <div class="typo-alphabet" style="font-family: var(--font-body); font-weight: 300;">
+                        أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي<br>
+                        قراءة مريحة مع خط يتميز بمرونته العالية وزواياه الحديثة الأنيقة.<br>
+                        ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [05] PRODUCT PACKAGING -->
+        <section id="perfume-bottle">
+            <div class="section-header">
+                <span class="section-num">05 / PRODUCT DESIGN</span>
+                <h2 class="section-title gold-text">تصميم القارورة والعلبة الفاخرة</h2>
+                <p class="section-desc">تشكل زجاجة عطر تشارم (CHARM) التمثيل المادي الأبرز لفخامة الهوية البصرية، حيث يظهر الزجاج الثقيل المقطع نقاء التركيبة الذهبية بالداخل.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Perfume Bottle 1 -->
+                <div class="showcase-card showcase-card-wide" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/perfume_packaging.jpg" alt="قارورة عطر تشارم مع العبوة الفاخرة">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">تصميم المنتج</span>
+                            <h3 class="showcase-name">زجاجة عطر تشارم لو سينس</h3>
+                        </div>
+                        <p class="showcase-desc">زجاجة اسطوانية من الكريستال الثقيل مع غطاء معدني وبخاخ باللون الذهبي اللامع. تبرز التفاصيل بدقة متناهية مع ملصق الشعار المنفصل باللون الأسود والأحرف البارزة.</p>
+                    </div>
+                </div>
+                
+                <!-- Perfume Box -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/perfume_packaging_1.jpg" alt="صندوق التعبئة الفخم والعلبة الخارجية">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">تصميم العبوة</span>
+                            <h3 class="showcase-name">صندوق التغليف الورقي الفاخر</h3>
+                        </div>
+                        <p class="showcase-desc">صندوق من الورق المقوى المضغوط ذو ملمس جلدي أسود أنيق، يحمل الشعار بالذهب المطبوع بالكبس الحراري العالي الدقة (Gold Hot Stamping)، ومبطن بالقطيفة السوداء الناعمة بالداخل لحماية الزجاجة.</p>
+                    </div>
+                </div>
+                
+                <!-- Line Extensions -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/perfume_packaging_2.jpg" alt="مجموعة عطور تشارم وتنوع العينات">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">المجموعة العطرية</span>
+                            <h3 class="showcase-name">تشكيلة عطور تشارم الفاخرة</h3>
+                        </div>
+                        <p class="showcase-desc">عرض تقديمي لمجموعة عطور تشارم المتنوعة بتدرجات الألوان العطرية، مع الحفاظ الكامل على هندسة القارورة وتناسق الملصق والشعار عبر جميع المنتجات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [06] STATIONERY -->
+        <section id="stationery">
+            <div class="section-header">
+                <span class="section-num">06 / STATIONERY SYSTEM</span>
+                <h2 class="section-title gold-text">المطبوعات الورقية والقرطاسية الرسمية</h2>
+                <p class="section-desc">يجسد نظام القرطاسية اهتمامنا بأدق التفاصيل الفنية، حيث تم اختيار أنواع ورق قطنية فاخرة مع طباعة بارزة بالذهب غير اللامع.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Brand Overview -->
+                <div class="showcase-card showcase-card-wide" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/brand_identity_overview.jpg" alt="نظرة عامة على قرطاسية ومطبوعات تشارم">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">الهوية البصرية الورقية</span>
+                            <h3 class="showcase-name">مجموعة القرطاسية المتكاملة</h3>
+                        </div>
+                        <p class="showcase-desc">دليل شامل يعرض بطاقات الأعمال الرسمية، ورق الخطابات A4، المغلفات المبطنة بالذهب، وأكياس التسوق الورقية الفاخرة المطبوعة بشعار تشارم.</p>
+                    </div>
+                </div>
+                
+                <!-- Business Cards -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/brand_identity_overview_1.jpg" alt="بطاقة الأعمال الفاخرة تشارم">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">بطاقة الأعمال</span>
+                            <h3 class="showcase-name">بطاقة المراسلات الشخصية</h3>
+                        </div>
+                        <p class="showcase-desc">ورق أسود غير لامع فاخر بوزن 600 جرام مع طباعة ذهبية بارزة على كلا الجانبين وحواف مطلية بالذهب غير اللامع لتعزيز الفخامة أثناء اللقاءات الرسمية.</p>
+                    </div>
+                </div>
+                
+                <!-- Correspondence Set -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/brand_identity_overview_2.jpg" alt="أوراق الخطابات الرسمية والمغلفات المذهبة">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">الخطابات الرسمية</span>
+                            <h3 class="showcase-name">مجموعة المراسلات الفاخرة</h3>
+                        </div>
+                        <p class="showcase-desc">ورق كتابة فاخر بلون أبيض الكشمير النقي، مع مغلفات مبطنة برقائق الذهب غير اللامع وتختم بختم الشمع الأحمر أو الذهبي الذي يحمل رمز الشعار الأصلي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [07] OFFICE MATERIALS -->
+        <section id="materials">
+            <div class="section-header">
+                <span class="section-num">07 / OFFICE MATERIALS</span>
+                <h2 class="section-title gold-text">المستندات المكتبية واليوميات</h2>
+                <p class="section-desc">تنظيم العمل اليومي في مكاتب تشارم يعبر عن هويتنا البصرية، حيث تم تصميم جميع المستندات وأدوات التخطيط لتكون بمثابة قطع فنية بصرية.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Artboard 1 - Calendar & Stationery -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_1_2x.jpg" alt="التقويم المكتبي والقرطاسية في المكاتب">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">الأدوات المكتبية</span>
+                            <h3 class="showcase-name">التقويم المكتبي الفاخر</h3>
+                        </div>
+                        <p class="showcase-desc">تقويم مكتبي ذو قاعدة من خشب الجوز الداكن المطلي باللون الأسود اللامع مع حلقات معدنية ذهبية وأوراق فاخرة مطبوعة بتصاميم مستوحاة من عطورنا.</p>
+                    </div>
+                </div>
+                
+                <!-- Artboard 2 - Letterhead & Envelope detail -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_2_2x.jpg" alt="تفاصيل ترويسة الخطابات والمغلفات">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">نظام التراسل</span>
+                            <h3 class="showcase-name">هندسة توزيع الشعار على الخطاب</h3>
+                        </div>
+                        <p class="showcase-desc">توضيح للنسب والمسافات البصرية لوضع الشعار بمنتصف الجزء العلوي لورق الخطابات A4 وعلى الجانب الأيمن للمغلفات الرسمية لضمان القراءة المتوازنة.</p>
+                    </div>
+                </div>
+                
+                <!-- Artboard 3 - Company Profile & Booklets -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_3_2x.jpg" alt="الكتيب التعريفي للشركة وملف الهوية">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">ملف الشركة</span>
+                            <h3 class="showcase-name">الكتيب التعريفي والمجلد المؤسسي</h3>
+                        </div>
+                        <p class="showcase-desc">كتيب تعريف العلامة التجارية بتغليف قماشي صلب محفور بشعار تشارم بالذهب البارز، مع صفحات داخلية تستند إلى نظام شبكي ثلاثي الأعمدة مريح للبصر.</p>
+                    </div>
+                </div>
+
+                <!-- Artboard 5 - Stationery details -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_5_2x.jpg" alt="تفاصيل الفحص والمقاييس الورقية">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">مقاييس الجودة</span>
+                            <h3 class="showcase-name">مواصفات المواد والطباعة</h3>
+                        </div>
+                        <p class="showcase-desc">دليل المواصفات المعتمدة لسمك الورق ونسب الألوان المعتمدة في الطباعة لضمان مطابقة جميع المنتجات المطبوعة لشروط الهوية المعتمدة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [08] PROMOTIONAL ITEMS -->
+        <section id="promo">
+            <div class="section-header">
+                <span class="section-num">08 / PROMOTIONAL ITEMS</span>
+                <h2 class="section-title gold-text">الهدايا الترويجية والكماليات الفاخرة</h2>
+                <p class="section-desc">تم اختيار كل كمالية تحمل شعار تشارم بعناية فائقة لتعكس معايير الاستدامة وجودة الصنع، متجنبين تماماً المواد البلاستيكية الرخيصة.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Mockup Grid 1 -->
+                <div class="showcase-card showcase-card-wide" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Create_9_high-quality_realistic_and_202605311027.jpg" alt="مجموعة الهدايا الفخمة تشارم">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">الهدايا النخبوية</span>
+                            <h3 class="showcase-name">تشكيلة المقتنيات الخاصة بتشارم</h3>
+                        </div>
+                        <p class="showcase-desc">تضم قلم حبر سائل من الورنيش الصيني الأسود وتفاصيل مطلية بالذهب، فنجان من بورسلين ليموج الشهير مذهب الأطراف، وحامل مفاتيح معدني من النحاس المحفور بالليزر.</p>
+                    </div>
+                </div>
+                
+                <!-- Tote Bag & Caps -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Create_9_high-quality_realistic_and_202605311027_1.jpg" alt="حقائب قماشية وقبعات مطرزة بشعار تشارم">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">إكسسوارات الموضة</span>
+                            <h3 class="showcase-name">الحقائب القطنية والقبعات</h3>
+                        </div>
+                        <p class="showcase-desc">حقيبة كتف قماشية متينة من القطن العضوي الأسود المطبوع بالذهب اللامع. قبعة رياضية ذات تطريز بارز ثلاثي الأبعاد بخيوط الحرير الذهبية لشعار تشارم.</p>
+                    </div>
+                </div>
+                
+                <!-- Promotional stationery details -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Create_9_high-quality_realistic_and_202605311027_2.jpg" alt="دفاتر ملاحظات جلدية وأقلام رسم">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">القرطاسية الشخصية</span>
+                            <h3 class="showcase-name">مفكرات الأفكار الجلدية</h3>
+                        </div>
+                        <p class="showcase-desc">مفكرات ملاحظات مغلفة بالجلد النباتي الأسود الفاخر مع حفر بارز مذهب للشعار على الغلاف، وأقلام رصاص خشبية سوداء غير لامعة مع ممحاة ذهبية دائرية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [09] ENVIRONMENTAL ARCHITECTURE -->
+        <section id="facade">
+            <div class="section-header">
+                <span class="section-num">09 / ENVIRONMENTAL BRANDING</span>
+                <h2 class="section-title gold-text">التصميم المعماري وديكور المتجر</h2>
+                <p class="section-desc">تعتبر بوتيك تشارم الملاذ المادي لعلامتنا التجارية. يدمج التصميم الخارجي الواجهات الرخامية السوداء المصقولة مع الأحرف الذهبية البارزة ثلاثية الأبعاد.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Facade Dusk -->
+                <div class="showcase-card showcase-card-wide" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/storefront_facade.jpg" alt="واجهة متجر تشارم الفاخرة">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">التصميم المعماري</span>
+                            <h3 class="showcase-name">الواجهة الرئيسية لمتجر تشارم (Flagship)</h3>
+                        </div>
+                        <p class="showcase-desc">الواجهة الخارجية للمتجر الرئيسي المصممة بألواح الرخام الأسود الداكن مع إطارات معدنية ذهبية ونوافذ عرض واسعة. تبرز اللوحة الإعلانية في الأعلى الشعار بإنارة دافئة وأنيقة.</p>
+                    </div>
+                </div>
+                
+                <!-- Storefront Signage details -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/storefront_facade_1.jpg" alt="تفاصيل الإضاءة والحروف الذهبية على الرخام">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">اللافتات الخارجية</span>
+                            <h3 class="showcase-name">شعار النحاس المصقول البارز</h3>
+                        </div>
+                        <p class="showcase-desc">تفاصيل الأحرف المعدنية البارزة المصنوعة من النحاس الأصفر المصقول والمركبة بعناية على الجدار الرخامي. توفر الإضاءة الخلفية الدافئة (2700 كلفن) هالة ساحرة في الليل.</p>
+                    </div>
+                </div>
+                
+                <!-- Flags and Exterior flags -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_7_2x.jpg" alt="أعلام الإعلانات الخارجية واللافتات المعلقة">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">الهوية الخارجية</span>
+                            <h3 class="showcase-name">الأعلام الإعلانية القماشية</h3>
+                        </div>
+                        <p class="showcase-desc">أعلام خارجية معلقة مصنوعة من القماش الأسود الثقيل ترفرف خارج البوتيك، مطبوعة بوجهين بطبقة ذهبية عاكسة تلتقط انعكاسات ضوء الشمس والإنارة الخارجية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [10] DIGITAL ASSETS -->
+        <section id="digital">
+            <div class="section-header">
+                <span class="section-num">10 / DIGITAL SYSTEM</span>
+                <h2 class="section-title gold-text">الأصول والقوالب الرقمية</h2>
+                <p class="section-desc">يمتد عالمنا الرقمي ليعكس نفس تجربة البوتيك الفاخرة والهادئة، حيث تحترم منشوراتنا على قنوات التواصل الاجتماعي معايير المساحة الفارغة ونقاء الصورة.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Artboard 6 - Social Grid layout -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_6_2x.jpg" alt="تنسيق شبكة الإنستغرام الرسمية">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">شبكات التواصل الاجتماعي</span>
+                            <h3 class="showcase-name">تنسيق وتصميم شبكة إنستغرام</h3>
+                        </div>
+                        <p class="showcase-desc">توجيهات تنسيق الحساب لعلامة تشارم عبر نشر صور للمكونات الطبيعية النادرة، لقطات مقربة للزجاجات والذهب، مع منشورات نصية بخلفيات سوداء فاخرة.</p>
+                    </div>
+                </div>
+                
+                <!-- Artboard 8 - LinkedIn Banner and Stories -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_8_2x.jpg" alt="تصاميم المنشورات واللافتات الرقمية">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">المنصات المهنية</span>
+                            <h3 class="showcase-name">لافتات الويب ولينكد إن</h3>
+                        </div>
+                        <p class="showcase-desc">قوالب رقمية مصممة خصيصاً للإعلانات والبيانات الصحفية على لينكد إن والمنصات الإخبارية، تعتمد القوس الذهبي المميز للعلامة وتصميم خط تشارم المعتمد.</p>
+                    </div>
+                </div>
+                
+                <!-- Artboard 9 - Social story layouts -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_9_2x.jpg" alt="قوالب القصص اليومية للهواتف">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">القصص اليومية (Stories)</span>
+                            <h3 class="showcase-name">قوالب القصص الرأسية 9:16</h3>
+                        </div>
+                        <p class="showcase-desc">دليل تصميم المنشورات الرأسية للهواتف المحمولة بترك مسافات حماية كافية ووضع الخط بأسفل الثلث الأخير لضمان وضوح الشعار وتوازن المحتوى.</p>
+                    </div>
+                </div>
+
+                <!-- Artboard 10 - Digital Lookbook -->
+                <div class="showcase-card" onclick="openLightbox(this)">
+                    <div class="showcase-img-wrapper">
+                        <img class="showcase-img" src="./web/Artboard_10_2x.jpg" alt="الكتالوج الرقمي وعرض المنتجات">
+                    </div>
+                    <div class="showcase-info">
+                        <div>
+                            <span class="showcase-category">كتالوج العطور</span>
+                            <h3 class="showcase-name">الكتالوج الرقمي التفاعلي</h3>
+                        </div>
+                        <p class="showcase-desc">عرض تفاعلي مخصص لأجهزة اللوحات الرقمية والهواتف لعرض مجموعاتنا العطرية واستعراض نوتات العطور الفاخرة بطريقة بصرية ساحرة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSS MOCKUPS FOR SOCIAL TEMPLATES -->
+            <div class="social-templates-grid">
+                <!-- Square Post (1:1) -->
+                <div class="social-mockup-card">
+                    <div class="social-mockup-container social-mockup-square">
+                        <div class="social-mockup-bg" style="background-image: url('./web/perfume_packaging_1.jpg');"></div>
+                        <div class="social-mockup-content">
+                            <img class="social-mockup-logo" src="./web/Asset_1.png" alt="Logo">
+                            <div>
+                                <div class="social-mockup-tag">جاذبية إمبراطورية</div>
+                                <div class="social-mockup-text">العبير الأصيل للأناقة والتميز المطلق.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-mockup-label">منشور إنستغرام (1:1)</div>
+                </div>
+
+                <!-- Story (9:16) -->
+                <div class="social-mockup-card">
+                    <div class="social-mockup-container social-mockup-story">
+                        <div class="social-mockup-bg" style="background-image: url('./web/perfume_packaging.jpg');"></div>
+                        <div class="social-mockup-content">
+                            <img class="social-mockup-logo" src="./web/Asset_1.png" alt="Logo">
+                            <div style="margin-bottom: 40px;">
+                                <div class="social-mockup-tag">المجموعة الجديدة</div>
+                                <div class="social-mockup-text" style="font-size: 1.5rem; margin-top: 10px; font-family: var(--font-display);">تشارم لو سينس</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-mockup-label">قصة يومية (9:16)</div>
+                </div>
+
+                <!-- LinkedIn Banner (16:9) -->
+                <div class="social-mockup-card">
+                    <div class="social-mockup-container social-mockup-banner">
+                        <div class="social-mockup-bg" style="background-image: url('./web/storefront_facade.jpg');"></div>
+                        <div class="social-mockup-content">
+                            <img class="social-mockup-logo" src="./web/Asset_1.png" alt="Logo">
+                            <div>
+                                <div class="social-mockup-tag">التميز المعماري</div>
+                                <div class="social-mockup-text" style="font-size: 1rem;">افتتاح بوتيك تشارم الجديد بمقاييس هندسية ساحرة.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-mockup-label">لافتة ويب عريضة (16:9)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [11] COLOPHON & BACK COVER -->
+        <section id="colophon">
+            <img class="colophon-logo" src="./web/Asset_1.png" alt="Charm Seal Logo">
+            <h2 class="gold-text" style="font-size: 2.5rem; letter-spacing: 0.05em; font-weight: 400;">عطور تشارم باريس</h2>
+            <div style="width: 80px; height: 1px; background-color: var(--color-gold-500); margin: 30px auto;"></div>
+            <p style="font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.1em; color: var(--color-cream-500);">عبير الأناقة والجاذبية المطلقة</p>
+            <p class="colophon-credit">الدليل الرسمي للهوية البصرية — الإصدار الأول (2026)</p>
+            <p style="font-family: var(--font-mono); font-size: 0.8rem; color: rgba(250,246,238,0.2); margin-top: 10px;">تصميم وتطوير: Fodil Design — جميع الحقوق محفوظة</p>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- LIGHTBOX ELEMENT -->
+<div id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">إغلاق المعاينة ✕</button>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img class="lightbox-img" src="" alt="Zoom Image">
+        <h3 class="lightbox-caption">Description</h3>
+    </div>
+</div>
+
+<!-- SCRIPTS FOR LIGHTBOX AND NAVIGATION SCROLL-SPY -->
+<script>
+    // LIGHTBOX FUNCTIONS
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+    const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+
+    function openLightbox(card) {
+        const img = card.querySelector('.showcase-img');
+        const name = card.querySelector('.showcase-name').innerText;
+        const category = card.querySelector('.showcase-category').innerText;
+        
+        lightboxImg.src = img.src;
+        lightboxCaption.innerHTML = `<span style="color: #D4AF37; font-family: 'Tajawal', sans-serif; font-size: 0.85rem; font-weight: bold; display: block; margin-bottom: 5px;">${category}</span>${name}`;
+        
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden'; // Disable scroll
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = 'auto'; // Re-enable scroll
+    }
+
+    // Escape key closes lightbox
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeLightbox();
+        }
+    });
+
+    // SCROLL SPY FOR NAVIGATION
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            const href = item.querySelector('a').getAttribute('href');
+            if (href === `#${current}`) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
